@@ -10,8 +10,16 @@
   <meta name="theme-color" content="#f5f5f7">
   <title>Dot. Estudio de Software</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="motion.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script>
+    if ((!location.hash || location.hash === '#inicio') &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+        CSS.supports('clip-path', 'path(evenodd, "M0 0H1V1H0Z")')) {
+      document.documentElement.classList.add('opening-pending');
+      setTimeout(() => document.documentElement.classList.remove('opening-pending'), 1800);
+    }
+  </script>
+  <script src="motion.js?v=3" defer></script>
   <script src="gallery.js" defer></script>
 </head>
 <body>

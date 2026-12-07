@@ -91,3 +91,67 @@ addEventListener('scroll', () => {
   }
 }, { passive: true });
 navigation.addEventListener('focusin', () => navigation.classList.remove('nav-hidden'));
+
+async function playOpening() {
+  const root = document.documentElement;
+  if (!root.classList.contains('opening-pending')) return;
+  root.classList.remove('opening-pending');
+  if (scrollY > 0 || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+
+  const heading = document.getElementById('nombre');
+  const bounds = heading.getBoundingClientRect();
+  const overlay = document.createElement('div');
+  overlay.className = 'opening';
+  overlay.setAttribute('aria-hidden', 'true');
+  overlay.innerHTML = '<h1 class="opening-title"><span class="opening-word"><span>Dot</span></span><span class="opening-dot">.<span></span></span></h1>';
+
+  const title = overlay.firstElementChild;
+  const headingStyle = getComputedStyle(heading);
+  title.style.left = `${bounds.left}px`;
+  title.style.top = `${bounds.top}px`;
+  title.style.fontSize = headingStyle.fontSize;
+  document.body.append(overlay);
+
+  const controller = new AbortController();
+  function finish() {
+    controller.abort();
+    overlay.remove();
+  }
+
+  for (const event of ['scroll', 'resize', 'focusin', 'pointerdown', 'hashchange', 'pagehide']) {
+    window.addEventListener(event, finish, { signal: controller.signal });
+  }
+  motionPreference.addEventListener('change', finish, { signal: controller.signal });
+
+  try {
+    const dot = title.querySelector('.opening-dot');
+    const baseline = dot.firstElementChild.getBoundingClientRect().top;
+    const context = document.createElement('canvas').getContext('2d');
+    context.font = `${headingStyle.fontWeight} ${headingStyle.fontSize} ${headingStyle.fontFamily}`;
+    const glyph = context.measureText('.');
+    const dotBounds = dot.getBoundingClientRect();
+    const x = dotBounds.left + (glyph.actualBoundingBoxRight - glyph.actualBoundingBoxLeft) / 2;
+    const y = baseline + (glyph.actualBoundingBoxDescent - glyph.actualBoundingBoxAscent) / 2;
+
+    // Move the glyph without moving its inline layout box.
+    await dot.animate([
+      { transform: `translateY(-${dotBounds.bottom}px)`, visibility: 'visible' },
+      { transform: 'translateY(0)', visibility: 'visible' },
+    ], { duration: 710, delay: 240, easing: 'cubic-bezier(.55, .05, .85, .45)', fill: 'forwards' }).finished;
+    if (controller.signal.aborted) return;
+
+    const width = overlay.clientWidth;
+    const height = overlay.clientHeight;
+    const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) + 2;
+    // The first path draws the dark screen. The circular subpath cuts a hole.
+    const mask = r => `path(evenodd, "M0 0H${width}V${height}H0Z M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z")`;
+    await overlay.animate([
+      { clipPath: mask(1) },
+      { clipPath: mask(radius) },
+    ], { duration: 720, easing: 'cubic-bezier(.34, .65, .42, 1)', fill: 'forwards' }).finished;
+  } finally {
+    finish();
+  }
+}
+
+playOpening().catch(() => {});
