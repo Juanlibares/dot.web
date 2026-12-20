@@ -44,6 +44,7 @@ h2 { font-size: clamp(2.3rem, 5.6vw, 4.6rem); letter-spacing: -.065em; line-heig
 .project-copy { padding: clamp(20px, 3vw, 32px); }
 .project-split { display: grid; grid-template-columns: 1fr 1.5fr; align-items: stretch; margin-top: 16px; }
 .screenshots.project-preview { grid-template-columns: minmax(0, 1fr); }
+.project-media .project-video { grid-column: 1 / -1; display: block; width: 100%; height: auto; aspect-ratio: 760 / 520; border-radius: clamp(8px, 1.5vw, 18px); background: #f3eee6; }
 .project-split .project-copy { align-self: center; }
 .project-copy .button { margin-top: 18px; }
 .screenshots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(6px, 1.5vw, 16px); align-items: center; padding: clamp(12px, 2.5vw, 28px); }

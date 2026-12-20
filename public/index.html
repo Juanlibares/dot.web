@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#f5f5f7">
   <title>Dot. Estudio de Software</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script>
     if ((!location.hash || location.hash === '#inicio') &&
         matchMedia('(prefers-reduced-motion: no-preference)').matches &&
@@ -20,7 +20,7 @@
     }
   </script>
   <script src="motion.js?v=3" defer></script>
-  <script src="gallery.js" defer></script>
+  <script src="gallery.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -63,6 +63,25 @@
     <section class="wrap section" id="proyectos" aria-labelledby="proyectos-titulo">
       <h2 id="proyectos-titulo">Proyectos seleccionados<span class="punctuation-dot">.</span></h2>
       <p class="section-intro">Una selección de mis proyectos<span class="punctuation-dot">.</span></p>
+      <article class="project project-split" id="muebles-san-luis" aria-labelledby="muebles-san-luis-titulo">
+        <div class="project-copy">
+          <p class="eyebrow">Sistema web · Uso interno</p>
+          <h3 id="muebles-san-luis-titulo">Muebles San Luis</h3>
+          <p>Sistema de gestión para un taller de muebles a medida<span class="punctuation-dot">.</span> Cada mueble del catálogo se configura por medidas, puertas y cajones, y calcula solo su despiece, el precio de cada pieza y el presupuesto en PDF<span class="punctuation-dot">.</span></p>
+          <p>Incluye una vista 3D para girar, abrir y despiezar cada mueble, y el control de materiales, proveedores y stock<span class="punctuation-dot">.</span> El acceso es solo para el equipo del taller; las capturas muestran datos de ejemplo<span class="punctuation-dot">.</span></p>
+          <ul class="tags" aria-label="Tecnologías"><li>React</li><li>TypeScript</li><li>three.js</li><li>Firebase</li></ul>
+          <a class="button" href="https://muebles-san-luis.web.app/" aria-label="Visitar la web de Muebles San Luis">Visitar la web <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="screenshots project-media warm" role="group" aria-label="Video y capturas del sistema de Muebles San Luis">
+          <video class="project-video" width="760" height="520" muted loop playsinline preload="none" poster="media/muebles-san-luis-3d-poster.webp" aria-label="Vista 3D de un aparador: se abren sus puertas y cajones y se despieza">
+            <source src="media/muebles-san-luis-3d.webm" type="video/webm">
+            <source src="media/muebles-san-luis-3d.mp4" type="video/mp4">
+          </video>
+          <img src="media/muebles-san-luis-editor.webp" width="1440" height="900" alt="Editor de un aparador con sus medidas, la vista 3D y el precio" loading="lazy">
+          <img src="media/muebles-san-luis-catalogo.webp" width="1440" height="900" alt="Catálogo de muebles a medida con medidas, piezas y precio" loading="lazy">
+          <img src="media/muebles-san-luis-materiales.webp" width="1440" height="900" alt="Lista de materiales con proveedor, precio y stock" loading="lazy">
+        </div>
+      </article>
       <article class="project project-split" id="amor-desamor" aria-labelledby="amor-desamor-titulo">
         <div class="project-copy">
           <p class="eyebrow">Aplicación web publicada</p>

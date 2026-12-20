@@ -42,3 +42,13 @@ viewer.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); move(event.key === 'ArrowLeft' ? -1 : 1); }
 });
 viewer.addEventListener('close', () => { document.body.style.overflow = previousOverflow; });
+
+// Project videos play only while visible, and never on their own when reduced motion is requested.
+for (const video of document.querySelectorAll('.project-video')) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches || !('IntersectionObserver' in window)) { video.controls = true; video.preload = 'metadata'; continue; }
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) video.play().catch(() => { video.controls = true; });
+    else video.pause();
+  }, { threshold: .25 }).observe(video);
+}
