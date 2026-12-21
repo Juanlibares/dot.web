@@ -20,7 +20,6 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const stackGroups = [
   [...document.querySelectorAll('#proyectos > .project')],
-  [...document.querySelectorAll('.hire-grid > div')],
 ];
 let scrollFrame = 0;
 function updateStacks() {
