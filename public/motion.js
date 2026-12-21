@@ -20,7 +20,6 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const stackGroups = [
   [...document.querySelectorAll('#proyectos > .project')],
-  [...document.querySelectorAll('.hire-grid > div')],
 ];
 let scrollFrame = 0;
 function updateStacks() {
@@ -118,9 +117,13 @@ async function playOpening() {
     overlay.remove();
   }
 
-  for (const event of ['scroll', 'resize', 'focusin', 'pointerdown', 'hashchange', 'pagehide']) {
+  for (const event of ['scroll', 'focusin', 'pointerdown', 'hashchange', 'pagehide']) {
     window.addEventListener(event, finish, { signal: controller.signal });
   }
+  // Only a width change moves the title. Height changes come from mobile
+  // toolbars and embedding frames, and should not cancel the opening.
+  const openingWidth = innerWidth;
+  window.addEventListener('resize', () => { if (innerWidth !== openingWidth) finish(); }, { signal: controller.signal });
   motionPreference.addEventListener('change', finish, { signal: controller.signal });
 
   try {
