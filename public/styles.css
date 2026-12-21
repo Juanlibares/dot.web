@@ -27,7 +27,7 @@
   background: var(--bg);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme=light]) {
     --bg: #0f0f14;
     --fg: #ececf1;
     --surface: #18181f;
@@ -52,6 +52,32 @@
     --contact-border: #2a2a35;
   }
 }
+:root[data-theme=dark] {
+  --bg: #0f0f14;
+  --fg: #ececf1;
+  --surface: #18181f;
+  --surface-2: #202029;
+  --border: #2a2a35;
+  --muted: #a5a6b4;
+  --eyebrow: #9d9fb3;
+  --accent: #7590ff;
+  --accent-text: #8ea3ff;
+  --button: #3456e0;
+  --button-hover: #4766ee;
+  --line: #2d2e3a;
+  --header: #0f0f14f0;
+  --tag-bg: #262734;
+  --tag-fg: #c9cbdb;
+  --lavender: #221e36;
+  --blue: #172236;
+  --warm: #2a211d;
+  --green: #17261f;
+  --green-fg: #7fc4ad;
+  --contact: #18181f;
+  --contact-border: #2a2a35;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; }
 html { scroll-padding-top: 90px; }
@@ -260,7 +286,12 @@ h2 { font-size: clamp(2.3rem, 5.6vw, 4.6rem); letter-spacing: -.065em; line-heig
 
 /* In dark mode the opening screen inverts so the circular reveal stays visible. */
 @media (prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark) {
-  .opening-pending::before, .opening { background: #f5f5f7; }
-  .opening-title { color: #191922; }
-  .opening-dot { color: #264cda; }
+  :root:not([data-theme=light]).opening-pending::before, :root:not([data-theme=light]) .opening { background: #f5f5f7; }
+  :root:not([data-theme=light]) .opening-title { color: #191922; }
+  :root:not([data-theme=light]) .opening-dot { color: #264cda; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme=dark].opening-pending::before, :root[data-theme=dark] .opening { background: #f5f5f7; }
+  :root[data-theme=dark] .opening-title { color: #191922; }
+  :root[data-theme=dark] .opening-dot { color: #264cda; }
 }
