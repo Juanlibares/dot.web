@@ -11,18 +11,18 @@
   <title>Dot. Estudio de Software</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script>
     // "motion" turns on the pinned, scroll-driven layouts. Without it every section is a plain, readable page.
     if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       document.documentElement.classList.add('motion');
       if ((!location.hash || location.hash === '#inicio') && CSS.supports('clip-path', 'path(evenodd, "M0 0H1V1H0Z")')) {
         document.documentElement.classList.add('opening-pending');
-        setTimeout(() => document.documentElement.classList.remove('opening-pending'), 1800);
+        setTimeout(() => document.documentElement.classList.remove('opening-pending'), 2500);
       }
     }
   </script>
-  <script src="motion.js?v=5" defer></script>
+  <script src="motion.js?v=6" defer></script>
   <script src="gallery.js?v=3" defer></script>
 </head>
 <body>

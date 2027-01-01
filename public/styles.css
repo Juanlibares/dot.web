@@ -226,13 +226,12 @@ h2 > span:not(.pt) { color: var(--ghost); }
 /* Opening: the falling dot opens the page */
 .opening-pending::before, .opening { position: fixed; inset: 0; z-index: 100; background: #0e0e12; pointer-events: none; }
 .opening-pending::before { content: ""; }
-.opening-title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: clamp(5rem, 15vw, 11rem); font-weight: 800; line-height: 1; letter-spacing: -.065em; color: #fafafb; white-space: nowrap; }
-.opening-word { display: inline-block; overflow: clip; }
-.opening-word > span { display: inline-block; animation: mask-rise .65s var(--ease) both; }
-.opening-dot { display: inline-block; color: #6f8bff; visibility: hidden; }
-.opening-dot span { display: inline-block; width: 0; height: 0; }
-@keyframes mask-rise { from { transform: translateY(105%); } to { transform: none; } }
-.opening-hold .w0 .l > span { transform: translateY(108%); transition: none; }
+.opening .l { color: #fafafb; }
+.opening .l > span { animation: letter-rise .7s var(--ease) both; animation-delay: calc(var(--n) * 60ms); }
+.opening .l.pt { overflow: visible; color: #6f8bff; }
+.opening .l.pt > span { animation: none; visibility: hidden; }
+.opening i { display: inline-block; }
+@keyframes letter-rise { from { transform: translateY(108%); } to { transform: none; } }
 
 /* Image viewer */
 .zoomable { cursor: zoom-in; }
