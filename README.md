@@ -1,6 +1,6 @@
 # Dot. Estudio de Software
 
-Sitio estático basado en el diseño del [portfolio de Juan Pablo Libares de Lamadrid](https://juanlibares.web.app/).
+Sitio estático con escenas animadas por el scroll. Si el dispositivo pide reducir el movimiento, las mismas secciones se muestran como una página común.
 El código y los recursos están en `public/`. El sitio se sirve sin paso de compilación.
 
 ## Vista local
@@ -22,4 +22,12 @@ Desde la raíz del repositorio, con una sesión de Firebase autorizada:
 
 ```bash
 npx -y firebase-tools@latest deploy --only hosting:estudio --project dot-estudio-software
+```
+
+## Volver al diseño anterior
+
+El diseño previo al rediseño de enero de 2027 quedó en el commit `be05829`. Para recuperarlo:
+
+```bash
+git checkout be05829 -- public && git clean -fd public/fonts
 ```
