@@ -11,7 +11,7 @@
   <title>Dot. Estudio de Software</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script>
     // "motion" turns on the pinned, scroll-driven layouts. Without it every section is a plain, readable page.
     if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
@@ -22,7 +22,7 @@
       }
     }
   </script>
-  <script src="motion.js?v=4" defer></script>
+  <script src="motion.js?v=5" defer></script>
   <script src="gallery.js?v=3" defer></script>
 </head>
 <body>
@@ -45,7 +45,7 @@
   <main id="contenido">
     <section class="hero" id="inicio" aria-labelledby="nombre">
       <h1 class="sr" id="nombre">Dot. Estudio de Software</h1>
-      <div class="roll" aria-hidden="true"><span class="word w0"><span class="l" style="--n:0"><span>E</span></span><span class="l" style="--n:1"><span>S</span></span><span class="l" style="--n:2"><span>T</span></span><span class="l" style="--n:3"><span>U</span></span><span class="l" style="--n:4"><span>D</span></span><span class="l" style="--n:5"><span>I</span></span><span class="l" style="--n:6"><span>O</span></span><span class="l pt" style="--n:7"><span>.</span></span></span><span class="word w1"><span class="l" style="--n:0"><span>S</span></span><span class="l" style="--n:1"><span>O</span></span><span class="l" style="--n:2"><span>F</span></span><span class="l" style="--n:3"><span>T</span></span><span class="l" style="--n:4"><span>W</span></span><span class="l" style="--n:5"><span>A</span></span><span class="l" style="--n:6"><span>R</span></span><span class="l" style="--n:7"><span>E</span></span><span class="l pt" style="--n:8"><span>.</span></span></span></div>
+      <div class="roll" aria-hidden="true"><span class="word w0 now"><span class="l" style="--n:0"><span>D</span></span><span class="l" style="--n:1"><span>O</span></span><span class="l" style="--n:2"><span>T</span></span><span class="l pt" style="--n:3"><span>.</span></span></span><span class="word w1"><span class="l" style="--n:0"><span>E</span></span><span class="l" style="--n:1"><span>S</span></span><span class="l" style="--n:2"><span>T</span></span><span class="l" style="--n:3"><span>U</span></span><span class="l" style="--n:4"><span>D</span></span><span class="l" style="--n:5"><span>I</span></span><span class="l" style="--n:6"><span>O</span></span><span class="l pt" style="--n:7"><span>.</span></span></span><span class="word w2"><span class="l" style="--n:0"><span>S</span></span><span class="l" style="--n:1"><span>O</span></span><span class="l" style="--n:2"><span>F</span></span><span class="l" style="--n:3"><span>T</span></span><span class="l" style="--n:4"><span>W</span></span><span class="l" style="--n:5"><span>A</span></span><span class="l" style="--n:6"><span>R</span></span><span class="l" style="--n:7"><span>E</span></span><span class="l pt" style="--n:8"><span>.</span></span></span></div>
       <img class="portrait" src="media/juan-recorte.webp" width="780" height="1107" alt="Juan Pablo Libares de Lamadrid, fundador de Dot." data-no-zoom fetchpriority="high">
       <p class="float f1"><i aria-hidden="true"></i>De la idea a la tienda</p>
       <p class="float f2"><i class="live" aria-hidden="true"></i>Web, iPhone y Android</p>
@@ -54,24 +54,37 @@
         <p class="lead">Lo diseño a tu medida<span class="pt">.</span><br><span>Lo desarrollo de punta a punta<span class="pt">.</span></span></p>
         <p class="status"><span class="live" aria-hidden="true"></span>Apps, webs y sistemas de gestión para tu equipo</p>
         <div class="switch" role="group" aria-label="Palabra del título">
-          <button type="button" aria-pressed="true">Estudio</button><button type="button" aria-pressed="false">Software</button>
+          <button type="button" aria-pressed="true">Dot.</button><button type="button" aria-pressed="false">Estudio</button><button type="button" aria-pressed="false">Software</button>
         </div>
       </div>
       <dl class="stats">
-        <div><dd>8</dd><dt>Proyectos</dt></div>
+        <div><dd>9</dd><dt>Proyectos</dt></div>
         <div><dd>2</dd><dt>Apps en App Store</dt></div>
         <div><dd>1</dd><dt>Beta en TestFlight</dt></div>
       </dl>
     </section>
 
-    <section class="work" id="proyectos" aria-labelledby="proyectos-titulo" style="--n:8">
+    <section class="work" id="proyectos" aria-labelledby="proyectos-titulo" style="--n:9">
       <div class="stage">
         <div class="work-head">
           <h2 id="proyectos-titulo">Proyectos<br class="mob"> <span>seleccionados<span class="pt">.</span></span></h2>
           <p class="sub">Webs, apps y juegos, de la idea a la publicación<span class="pt">.</span></p>
         </div>
         <div class="deck">
-        <article class="work-card" id="muebles-san-cayetano" style="--i:0" aria-labelledby="muebles-san-cayetano-t">
+        <article class="work-card" id="alinea-gym" style="--i:0" aria-labelledby="alinea-gym-t">
+          <p class="tab">Sistema web y app móvil</p>
+          <div class="work-body">
+            <div class="shot shot-duo screenshots" style="--bg:#dcbfb9"><img src="media/alinea-panel.webp" width="1440" height="900" alt="Panel de Alinea con socias activas, cuotas, ingresos y ocupación de las clases" loading="lazy"><img src="media/alinea-app-inicio.webp" width="600" height="1298" alt="Inicio de la app de Alinea con la rutina del día y el estado de la cuota" loading="lazy"><img src="media/alinea-app-mi-dia.webp" width="600" height="1298" alt="Mi día en la app de Alinea, con los últimos entrenamientos y la ficha de rutina" loading="lazy"></div>
+            <p class="chip" aria-hidden="true"><b>Web + app</b>para un gimnasio</p>
+            <div class="work-copy">
+              <ul class="meta" aria-label="Temas y tecnologías"><li>React</li><li>React Native</li><li>Expo</li><li>Firebase</li></ul>
+              <h3 id="alinea-gym-t">Alinea Gym’s Women</h3>
+              <p>Un panel para que el equipo lleve socias, cuotas, caja, clases y rutinas, y una app donde cada socia sigue su entrenamiento y su cuota. Las capturas muestran datos de ejemplo.</p>
+              <a class="btn btn-light" href="https://alineagym.com.ar/" aria-label="Visitar la web de Alinea Gym’s Women">Visitar la web <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card" id="muebles-san-cayetano" style="--i:1" aria-labelledby="muebles-san-cayetano-t">
           <p class="tab">Sistema web · Uso interno</p>
           <div class="work-body">
             <div class="shot shot-video screenshots" style="--bg:#efe4da"><video class="project-video" width="760" height="520" muted loop playsinline preload="none" poster="media/muebles-san-cayetano-3d-poster.webp" aria-label="Vista 3D de un aparador: se abren sus puertas y cajones y se despieza"><source src="media/muebles-san-cayetano-3d.webm" type="video/webm"><source src="media/muebles-san-cayetano-3d.mp4" type="video/mp4"></video><div class="thumbs"><img src="media/muebles-san-cayetano-editor.webp" width="1440" height="900" alt="Editor de un aparador con sus medidas, la vista 3D y el precio" loading="lazy"><img src="media/muebles-san-cayetano-catalogo.webp" width="1440" height="900" alt="Catálogo de muebles a medida con medidas, piezas y precio" loading="lazy"><img src="media/muebles-san-cayetano-materiales.webp" width="1440" height="900" alt="Lista de materiales con proveedor, precio y stock" loading="lazy"></div></div>
@@ -84,7 +97,7 @@
             </div>
           </div>
         </article>
-        <article class="work-card" id="amor-desamor" style="--i:1" aria-labelledby="amor-desamor-t">
+        <article class="work-card" id="amor-desamor" style="--i:2" aria-labelledby="amor-desamor-t">
           <p class="tab">Aplicación web publicada</p>
           <div class="work-body">
             <div class="shot shot-web screenshots" style="--bg:#e6d9ce"><img src="media/amor-desamor.webp" width="1280" height="800" alt="Portada del sitio de la obra Amor|desamor de Actuación Lobos" loading="lazy"></div>
@@ -97,7 +110,7 @@
             </div>
           </div>
         </article>
-        <article class="work-card" id="navarro-design-works" style="--i:2" aria-labelledby="navarro-design-works-t">
+        <article class="work-card" id="navarro-design-works" style="--i:3" aria-labelledby="navarro-design-works-t">
           <p class="tab">Sitio web publicado</p>
           <div class="work-body">
             <div class="shot shot-web screenshots" style="--bg:#cfd2d8"><img src="media/navarro-design-works.webp" width="1280" height="800" alt="Portada del sitio de Navarro Design Works, estudio de diseño e ingeniería mecánica" loading="lazy"></div>
@@ -110,7 +123,7 @@
             </div>
           </div>
         </article>
-        <article class="work-card" id="clinica-medica" style="--i:3" aria-labelledby="clinica-medica-t">
+        <article class="work-card" id="clinica-medica" style="--i:4" aria-labelledby="clinica-medica-t">
           <p class="tab">Aplicación web · Demo</p>
           <div class="work-body">
             <div class="shot shot-layers screenshots" style="--bg:#cfe2f7"><img src="media/clinica-especialistas.jpg?v=2" width="1440" height="1040" alt="Catálogo de especialidades y profesionales de demostración" loading="lazy"><img src="media/clinica-panel.jpg?v=2" width="1440" height="1040" alt="Panel profesional con turnos, pacientes y tareas de demostración" loading="lazy"><img src="media/clinica-inicio.jpg?v=2" width="1440" height="1040" alt="Página de inicio del Sistema de clínica médica" loading="lazy"></div>
@@ -123,7 +136,7 @@
             </div>
           </div>
         </article>
-        <article class="work-card" id="quebrados" style="--i:4" aria-labelledby="quebrados-t">
+        <article class="work-card" id="quebrados" style="--i:5" aria-labelledby="quebrados-t">
           <p class="tab">Juego · iPhone y iPad</p>
           <div class="work-body">
             <div class="shot shot-phones screenshots" style="--bg:#ddd5f8"><img src="media/quebrados-appstore-2.webp" width="600" height="1299" alt="Quebrados, captura 2 de la App Store" loading="lazy"><img src="media/quebrados-appstore-1.webp" width="600" height="1299" alt="Quebrados, captura 1 de la App Store" loading="lazy"><img src="media/quebrados-appstore-3.webp" width="600" height="1299" alt="Quebrados, captura 3 de la App Store" loading="lazy"></div>
@@ -136,7 +149,7 @@
             </div>
           </div>
         </article>
-        <article class="work-card" id="twopitos" style="--i:5" aria-labelledby="twopitos-t">
+        <article class="work-card" id="twopitos" style="--i:6" aria-labelledby="twopitos-t">
           <p class="tab">Aplicación · iPhone</p>
           <div class="work-body">
             <div class="shot shot-phones screenshots" style="--bg:#f9d9dc"><img src="media/twopitos-2.jpeg" width="281" height="612" alt="Catálogo de juegos de Twopitos con filtros por categoría" loading="lazy"><img src="media/twopitos-1.jpeg" width="281" height="612" alt="Inicio de Twopitos con juegos para una juntada" loading="lazy"><img src="media/twopitos-3.jpeg" width="281" height="612" alt="Juego Verdad o Reto de Twopitos" loading="lazy"></div>
@@ -149,7 +162,7 @@
             </div>
           </div>
         </article>
-        <article class="work-card" id="void-brawls" style="--i:6" aria-labelledby="void-brawls-t">
+        <article class="work-card" id="void-brawls" style="--i:7" aria-labelledby="void-brawls-t">
           <p class="tab">Juego en beta</p>
           <div class="work-body">
             <div class="shot shot-phones screenshots" style="--bg:#2b1f57"><img src="media/void-brawls-1.webp" width="600" height="1304" alt="Perfil de Void Brawls con estadísticas y progreso del Camino Estelar" loading="lazy"><img src="media/void-brawls-2.webp" width="600" height="1304" alt="Pantalla de batalla de Void Brawls con A’udi y el modo Asalto al Núcleo" loading="lazy"><img src="media/void-brawls-3.webp" width="600" height="1304" alt="Catálogo de luchadores de Void Brawls y sus habilidades" loading="lazy"></div>
@@ -162,7 +175,7 @@
             </div>
           </div>
         </article>
-        <article class="work-card" id="todosuma" style="--i:7" aria-labelledby="todosuma-t">
+        <article class="work-card" id="todosuma" style="--i:8" aria-labelledby="todosuma-t">
           <p class="tab">En desarrollo</p>
           <div class="work-body">
             <div class="shot shot-sum screenshots" style="--bg:#d5e7de"><span class="sum" aria-hidden="true">+</span></div>
@@ -176,8 +189,8 @@
           </div>
         </article>
         </div>
-        <ol class="picker" aria-label="Ir a un proyecto"><li><button type="button" data-go="0"><span class="pi" aria-hidden="true"></span>Muebles San Cayetano</button></li><li><button type="button" data-go="1"><span class="pi" aria-hidden="true"></span>Amor|desamor</button></li><li><button type="button" data-go="2"><span class="pi" aria-hidden="true"></span>Navarro Design Works</button></li><li><button type="button" data-go="3"><span class="pi" aria-hidden="true"></span>Sistema de clínica médica</button></li><li><button type="button" data-go="4"><span class="pi" aria-hidden="true"></span>Quebrados</button></li><li><button type="button" data-go="5"><span class="pi" aria-hidden="true"></span>Twopitos</button></li><li><button type="button" data-go="6"><span class="pi" aria-hidden="true"></span>Void Brawls</button></li><li><button type="button" data-go="7"><span class="pi" aria-hidden="true"></span>TodoSuma</button></li></ol>
-        <p class="count" aria-hidden="true"><span>01</span> / 08</p>
+        <ol class="picker" aria-label="Ir a un proyecto"><li><button type="button" data-go="0"><span class="pi" aria-hidden="true"></span>Alinea Gym’s Women</button></li><li><button type="button" data-go="1"><span class="pi" aria-hidden="true"></span>Muebles San Cayetano</button></li><li><button type="button" data-go="2"><span class="pi" aria-hidden="true"></span>Amor|desamor</button></li><li><button type="button" data-go="3"><span class="pi" aria-hidden="true"></span>Navarro Design Works</button></li><li><button type="button" data-go="4"><span class="pi" aria-hidden="true"></span>Sistema de clínica médica</button></li><li><button type="button" data-go="5"><span class="pi" aria-hidden="true"></span>Quebrados</button></li><li><button type="button" data-go="6"><span class="pi" aria-hidden="true"></span>Twopitos</button></li><li><button type="button" data-go="7"><span class="pi" aria-hidden="true"></span>Void Brawls</button></li><li><button type="button" data-go="8"><span class="pi" aria-hidden="true"></span>TodoSuma</button></li></ol>
+        <p class="count" aria-hidden="true"><span>01</span> / 09</p>
       </div>
     </section>
 
@@ -201,7 +214,7 @@
             <div class="svc-out"><span class="num" aria-hidden="true">02 / 03</span><span class="glyph"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="19" y="8" width="26" height="48" rx="7"/><path d="M28 15h8"/><circle class="f" cx="32" cy="48" r="2.4"/></svg></span><strong aria-hidden="true">Aplicaciones móviles</strong></div>
           </article>
           <article class="svc" id="svc-2" aria-label="Integraciones y datos" style="--c:#12805c">
-            <dl class="fields"><div><dt>Servicio</dt><dd>Integraciones y datos</dd></div><div><dt>Qué hago</dt><dd>Conecto aplicaciones, bases de datos y servicios existentes<span class="pt">.</span></dd></div><div><dt>Para qué</dt><dd>Que la información esté disponible donde el equipo la necesita<span class="pt">.</span></dd></div><div><dt>Cómo empieza</dt><dd><b>Con una charla<span class="pt">.</span></b> Vemos qué usa hoy tu equipo y qué falta unir<span class="pt">.</span></dd></div></dl>
+            <dl class="fields"><div><dt>Servicio</dt><dd>Integraciones y datos</dd></div><div><dt>Qué hago</dt><dd>Conecto aplicaciones, bases de datos y servicios existentes<span class="pt">.</span></dd></div><div><dt>Para qué</dt><dd>Que la información esté disponible donde el equipo la necesita<span class="pt">.</span></dd></div><div><dt>Un ejemplo</dt><dd><b>Alinea Gym<span class="pt">.</span></b> El panel del equipo y la app de las socias comparten los mismos datos<span class="pt">.</span></dd></div></dl>
             <div class="svc-out"><span class="num" aria-hidden="true">03 / 03</span><span class="glyph"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="15" cy="16" r="6"/><circle cx="49" cy="16" r="6"/><circle cx="15" cy="48" r="6"/><circle cx="49" cy="48" r="6"/><path d="M20 20l7 7M44 20l-7 7M20 44l7-7M44 44l-7-7"/><circle class="f" cx="32" cy="32" r="6"/></svg></span><strong aria-hidden="true">Integraciones y datos</strong></div>
           </article>
         </div>
@@ -255,7 +268,7 @@
   <footer class="footer">
     <div class="foot-grid">
       <div class="foot-main"><a class="foot-mail" href="mailto:juanlibares@outlook.com?subject=Consulta%20para%20Dot">juanlibares@outlook.com</a><p>Navarro, Buenos Aires<span class="clock"></span></p></div>
-      <div><h3>Proyectos</h3><a href="#muebles-san-cayetano">Muebles San Cayetano</a><a href="#amor-desamor">Amor|desamor</a><a href="#navarro-design-works">Navarro Design Works</a><a href="#clinica-medica">Sistema de clínica médica</a><a href="#quebrados">Quebrados</a></div>
+      <div><h3>Proyectos</h3><a href="#alinea-gym">Alinea Gym’s Women</a><a href="#muebles-san-cayetano">Muebles San Cayetano</a><a href="#amor-desamor">Amor|desamor</a><a href="#navarro-design-works">Navarro Design Works</a><a href="#clinica-medica">Sistema de clínica médica</a></div>
       <div><h3>En otros lados</h3><a href="https://www.instagram.com/dot.software/">Instagram · @dot.software</a><a href="https://juanlibares.web.app/">Mi portfolio</a></div>
       <div><h3>Contacto</h3><a href="mailto:juanlibares@outlook.com?subject=Consulta%20para%20Dot">Correo</a><a href="https://wa.me/5492214954281">WhatsApp</a><a href="#inicio">Volver arriba ↑</a></div>
     </div>

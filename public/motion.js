@@ -9,18 +9,27 @@ const wide = matchMedia('(min-width: 900px) and (min-height: 560px)');
 // Changing the motion preference swaps whole layouts, so start again.
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => location.reload());
 
-/* ── Hero word: ESTUDIO. ⇄ SOFTWARE. ── */
+/* ── Hero word: DOT. → ESTUDIO. → SOFTWARE. ── */
 const hero = $('.hero');
 const switches = $$('.switch button');
 let heroTimer = 0;
+const words = $$('.word');
+let word = 0;
 function setWord(index) {
-  hero.dataset.word = index;
+  if (index === word) return;
+  // The word that leaves goes up, the next one comes from below.
+  words.forEach((item, i) => {
+    item.classList.toggle('was', i === word);
+    item.classList.toggle('now', i === index);
+  });
+  word = index;
+  hero.style.setProperty('--word', index);
   switches.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
 }
 function stopRolling() { clearInterval(heroTimer); heroTimer = 0; }
 function startRolling() {
   if (motion && !heroTimer) heroTimer = setInterval(() => {
-    if (!document.hidden && scrollY < innerHeight * .5) setWord(hero.dataset.word === '1' ? 0 : 1);
+    if (!document.hidden && scrollY < innerHeight * .5) setWord((word + 1) % words.length);
   }, 3400);
 }
 // Choosing a word by hand stops the automatic roll for good.
@@ -283,17 +292,17 @@ if (motion) {
     element.classList.add('rise');
     element.style.setProperty('--d', [...element.parentElement.children].indexOf(element));
   });
-  const word = $('.foot-word');
-  [...word.children].forEach((letter, i) => letter.style.setProperty('--n', i));
-  word.style.setProperty('--in', 0);
+  const footWord = $('.foot-word');
+  [...footWord.children].forEach((letter, i) => letter.style.setProperty('--n', i));
+  footWord.style.setProperty('--in', 0);
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;
-      if (target === word) word.style.setProperty('--in', 1); else target.classList.add('in');
+      if (target === footWord) footWord.style.setProperty('--in', 1); else target.classList.add('in');
       observer.unobserve(target);
     }
   }, { threshold: .15 });
-  [...rising, word].forEach(element => observer.observe(element));
+  [...rising, footWord].forEach(element => observer.observe(element));
 
   // Small screens show the services and the tools one after another, only while visible.
   let touched = false;
