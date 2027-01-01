@@ -1,157 +1,370 @@
-if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
+const root = document.documentElement;
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
+const mix = (a, b, t) => a + (b - a) * t;
+const ease = t => t * t * (3 - 2 * t);
+const motion = root.classList.contains('motion');
+const wide = matchMedia('(min-width: 900px) and (min-height: 560px)');
+// Changing the motion preference swaps whole layouts, so start again.
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => location.reload());
 
-      entry.target.classList.replace("reveal-pending", "reveal-visible");
-      observer.unobserve(entry.target);
-    }
+/* ── Hero word: ESTUDIO. ⇄ SOFTWARE. ── */
+const hero = $('.hero');
+const switches = $$('.switch button');
+let heroTimer = 0;
+function setWord(index) {
+  hero.dataset.word = index;
+  switches.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+}
+function stopRolling() { clearInterval(heroTimer); heroTimer = 0; }
+function startRolling() {
+  if (motion && !heroTimer) heroTimer = setInterval(() => {
+    if (!document.hidden && scrollY < innerHeight * .5) setWord(hero.dataset.word === '1' ? 0 : 1);
+  }, 3400);
+}
+// Choosing a word by hand stops the automatic roll for good.
+switches.forEach((button, i) => button.addEventListener('click', () => { stopRolling(); setWord(i); }));
+
+/* ── Menu ── */
+const menu = $('.nav');
+const menuButton = $('.menu-button');
+function toggleMenu(open) {
+  menu.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', open);
+  menuButton.textContent = open ? 'Cerrar' : 'Menú';
+}
+menuButton.addEventListener('click', () => toggleMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', event => { if (event.target.closest('a')) toggleMenu(false); });
+addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) { toggleMenu(false); menuButton.focus(); }
+});
+document.addEventListener('click', event => { if (!event.target.closest('.top')) toggleMenu(false); });
+
+const links = $$('.nav a');
+const targets = links.map(link => $(link.getAttribute('href')));
+let current = -1;
+function markSection(index) {
+  if (index === current) return;
+  current = index;
+  links.forEach((link, i) => {
+    link.classList.toggle('on', i === index);
+    if (i === index) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
   });
-
-  for (const element of document.querySelectorAll(".project, .timeline, .hire, .contact")) {
-    if (element.getBoundingClientRect().top < window.innerHeight) continue;
-
-    element.classList.add("reveal-pending");
-    observer.observe(element);
-  }
+  placePill();
+}
+function placePill() {
+  const link = links[current];
+  if (!link) return;
+  menu.style.setProperty('--x', `${link.offsetLeft}px`);
+  menu.style.setProperty('--w', `${link.offsetWidth}px`);
 }
 
-// Keep every card in normal document flow so long content remains readable.
-const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-const stackGroups = [
-  [...document.querySelectorAll('#proyectos > .project')],
-  [...document.querySelectorAll('.hire-grid > div')],
-];
-let scrollFrame = 0;
-function updateStacks() {
-  scrollFrame = 0;
-  const header = document.querySelector('.top').getBoundingClientRect().height;
-  for (const cards of stackGroups) {
-    cards.forEach((card, index) => {
-      const top = Math.min(header + 24, innerHeight - card.offsetHeight - 28);
-      card.style.setProperty('--stack-top', `${top}px`);
-      const next = cards[index + 1];
-      const progress = next ? Math.max(0, Math.min(1, (innerHeight - next.getBoundingClientRect().top) / (innerHeight - header))) : 0;
-      card.style.setProperty('--stack-scale', 1 - progress * .035);
-      card.style.setProperty('--stack-shade', progress * .07);
+/* ── Services ── */
+const panels = $$('.svc');
+const tabs = $$('.svc-tabs button');
+let service = 0;
+function setService(index) {
+  if (index === service) return;
+  service = index;
+  panels.forEach((panel, i) => panel.classList.toggle('on', i === index));
+  tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', i === index));
+}
+tabs.forEach((tab, i) => tab.addEventListener('click', () => setService(i)));
+
+/* ── Tools ── */
+const tools = $$('.orbit li');
+const pins = $$('.pin');
+const toolCard = $('.tool-card');
+let tool = 0;
+function showTool(index) {
+  tools[tool].classList.remove('now');
+  tool = index;
+  const item = tools[index];
+  item.classList.add('now');
+  $('.ico', toolCard).replaceChildren($('svg', item).cloneNode(true));
+  toolCard.style.setProperty('--c', item.style.getPropertyValue('--c'));
+  $('small', toolCard).textContent = item.dataset.c;
+  $('b', toolCard).textContent = $('.tn', item).textContent;
+  $('em', toolCard).textContent = item.dataset.d;
+}
+showTool(0);
+
+/* ── Statement: words light up with the scroll ── */
+const bio = $('.bio p');
+if (motion) {
+  const text = bio.textContent;
+  // Screen readers get the sentence once, not word by word.
+  const full = document.createElement('span');
+  full.className = 'sr';
+  full.textContent = text;
+  const split = document.createElement('span');
+  split.setAttribute('aria-hidden', 'true');
+  for (const word of text.split(' ')) {
+    const span = document.createElement('span');
+    span.textContent = word;
+    split.append(span, ' ');
+  }
+  split.style.opacity = 1;
+  bio.replaceChildren(full, split);
+}
+const bioWords = $$('[aria-hidden] > span', bio);
+
+/* ── Scroll-driven scenes ── */
+const work = $('.work');
+const cards = $$('.work-card');
+const picks = $$('.picker li');
+const counter = $('.count span');
+const studio = $('.studio');
+const world = $('.world');
+const here = $('.here');
+const steps = $$('.steps li');
+const threads = $$('.threads path');
+const progress = $('.progress');
+
+// How far a pinned section has travelled, from 0 to 1.
+function travel(section) {
+  const bounds = section.getBoundingClientRect();
+  return clamp(-bounds.top / Math.max(1, bounds.height - innerHeight));
+}
+
+const scenes = {
+  hero() {
+    return clamp(scrollY / (hero.offsetHeight * .7));
+  },
+  work: () => travel(work),
+  services: () => travel($('.services')),
+  tools: () => travel($('.tools')),
+  studio: () => travel(studio),
+};
+const draw = {
+  hero(p) { hero.style.setProperty('--out', p); },
+  work(p) {
+    if (!wide.matches) {
+      for (const card of cards) { card.style.transform = card.style.opacity = card.style.zIndex = card.style.visibility = ''; }
+      return;
+    }
+    const last = cards.length - 1;
+    const raw = clamp(p * 1.06 - .03) * last;
+    // Each project rests for a moment before the next one takes over.
+    const base = Math.floor(raw);
+    const at = Math.min(last, base + ease(clamp((raw - base - .2) / .6)));
+    const active = Math.round(at);
+    const gap = cards[0].offsetHeight * 1.05;
+    cards.forEach((card, i) => {
+      const d = i - at, away = Math.abs(d);
+      card.style.transform = `translateY(calc(-50% + ${d * gap}px)) rotate(${clamp(d, -1, 1) * 2.4}deg) scale(${1 - Math.min(away, 1) * .05})`;
+      card.style.opacity = clamp(1 - away * .62);
+      card.style.visibility = away > 1.3 ? 'hidden' : '';
+      card.style.zIndex = i === active ? 2 : 1;
     });
-    // Finish masking the previous card as the incoming card reaches its sticky
-    // position, which can differ when the cards have different heights.
-    cards.forEach((card, index) => {
-      const next = cards[index + 1];
-      if (!next) return;
-      const bounds = card.getBoundingClientRect();
-      const nextTop = next.getBoundingClientRect().top;
-      const stickyTop = Math.min(header + 24, innerHeight - next.offsetHeight - 28);
-      const overlap = Math.max(0, Math.min(bounds.height, bounds.bottom - nextTop));
-      const takeover = Math.max(0, 1 - Math.max(0, nextTop - stickyTop) / 48);
-      const covered = Math.max(overlap / (bounds.height || 1), takeover);
-      card.style.setProperty('--stack-covered', `${card.offsetHeight * covered}px`);
+    picks.forEach((pick, i) => {
+      const d = i - at, away = Math.abs(d);
+      pick.style.transform = `translate(${-90 * Math.exp(-away * away / 5) + 60}px, ${d * 54}px)`;
+      pick.style.opacity = clamp(1.15 - away * .3);
+      pick.style.visibility = away > 3.6 ? 'hidden' : '';
+      pick.classList.toggle('on', i === active);
+      pick.classList.toggle('done', i < active);
     });
-  }
-}
-function requestStackFrame() {
-  if (!scrollFrame && !motionPreference.matches) scrollFrame = requestAnimationFrame(updateStacks);
-}
-function configureStacks() {
-  stackGroups.forEach(cards => cards.forEach((card, index) => {
-    card.classList.toggle('scroll-card', !motionPreference.matches);
-    card.style.zIndex = motionPreference.matches ? '' : index + 1;
-  }));
-  requestStackFrame();
-}
-addEventListener('scroll', requestStackFrame, { passive: true });
-addEventListener('resize', requestStackFrame);
-addEventListener('load', requestStackFrame);
-addEventListener('animationend', requestStackFrame);
-motionPreference.addEventListener('change', configureStacks);
-if ('ResizeObserver' in window) {
-  const resize = new ResizeObserver(requestStackFrame);
-  stackGroups.flat().forEach(card => resize.observe(card));
-}
-configureStacks();
+    counter.textContent = String(active + 1).padStart(2, '0');
+  },
+  services(p) {
+    if (!wide.matches) return;
+    const stage = $('.services .stage');
+    setService(Math.min(2, Math.floor(p * 3)));
+    const local = clamp(p * 3 - service);
+    stage.style.setProperty('--draw', service === 0 && p < .01 ? .0 : ease(clamp(local * 4 + .25)));
+    $('.svc-bar').style.setProperty('--p', p);
+  },
+  tools(p) {
+    if (!wide.matches) return;
+    const shown = clamp(p / .72 + .06) * pins.length;
+    pins.forEach((pin, i) => pin.classList.toggle('in', i < shown));
+    tools.forEach((item, i) => item.classList.toggle('in', i * 2 + .5 < shown));
+  },
+  studio(p) {
+    const stage = $('.studio .stage').getBoundingClientRect();
+    const map = world.getBoundingClientRect();
+    const origin = here.getBoundingClientRect();
+    const big = wide.matches;
+    const width = steps[0].offsetWidth;
+    const size = big ? Math.min(.8, map.height / 560) : Math.min(.46, (stage.width - 40) / 3 / width * .97);
+    const home = { x: origin.left - map.left, y: origin.top - map.top };
+    steps.forEach((step, i) => {
+      const height = step.offsetHeight;
+      // Every card flies in, stays to be read, then pins itself to the map.
+      const t = p * 3.5 - i;
+      const fly = ease(clamp(t / .35));
+      const pin = ease(clamp((t - .78) / .36));
+      const centre = { x: stage.width / 2, y: Math.max(big ? 190 : 200, (stage.height - height) / 2 + (big ? 70 : 40)) };
+      const slot = big
+        ? { x: map.left - stage.left + map.width * [.13, .5, .78][i], y: stage.height - height * size - [70, 44, 76][i] }
+        : { x: stage.width / 2 + (i - 1) * (width * size + 8), y: stage.height - height * size - 40 };
+      const x = mix(centre.x, slot.x, pin), y = mix(mix(stage.height + 60, centre.y, fly), slot.y, pin);
+      const scale = mix(big ? 1.12 : 1, size, pin);
+      const tilt = mix([-5, 4, -3][i] * (2 - fly), [-3, 3, -2][i], pin);
+      step.style.transform = `translate(${x - width / 2}px, ${y}px) scale(${scale}) rotate(${tilt}deg)`;
+      step.style.zIndex = pin < 1 ? 5 + i : 1;
+      step.style.visibility = fly > 0 ? 'visible' : 'hidden';
+      const end = { x: x + stage.left - map.left, y: y + stage.top - map.top };
+      threads[i].setAttribute('d', `M${home.x} ${home.y}Q${(home.x + end.x) / 2} ${Math.min(home.y, end.y) - 26} ${end.x} ${end.y}`);
+      threads[i].style.opacity = pin;
+    });
+  },
+};
 
-const navigation = document.querySelector('.top');
-let previousScroll = Math.max(0, scrollY);
-let directionDistance = 0;
-addEventListener('scroll', () => {
-  const current = Math.max(0, scrollY);
-  const delta = current - previousScroll;
-  previousScroll = current;
-  if (current < 80) {
-    navigation.classList.remove('nav-hidden');
-    directionDistance = 0;
-    return;
-  }
-  if (Math.sign(delta) !== Math.sign(directionDistance)) directionDistance = 0;
-  directionDistance += delta;
-  if (Math.abs(directionDistance) > 10) {
-    navigation.classList.toggle('nav-hidden', directionDistance > 0 && !navigation.contains(document.activeElement));
-    directionDistance = 0;
-  }
-}, { passive: true });
-navigation.addEventListener('focusin', () => navigation.classList.remove('nav-hidden'));
+const smooth = {};
+let frame = 0;
+function render() {
+  frame = 0;
+  let moving = false;
+  const middle = innerHeight * .45;
+  let index = 0;
+  targets.forEach((target, i) => { if (target.getBoundingClientRect().top <= middle) index = i; });
+  markSection(index);
+  progress.style.setProperty('--p', scrollY / Math.max(1, root.scrollHeight - innerHeight));
+  if (!motion) return;
 
+  for (const name in scenes) {
+    const goal = scenes[name]();
+    const value = smooth[name] === undefined ? goal : mix(smooth[name], goal, .16);
+    const settled = Math.abs(goal - value) < .0004;
+    smooth[name] = settled ? goal : value;
+    if (!settled) moving = true;
+    draw[name](smooth[name]);
+  }
+  const bounds = bio.getBoundingClientRect();
+  const lit = clamp((innerHeight * .82 - bounds.top) / (bounds.height + innerHeight * .28)) * (bioWords.length + 6);
+  bioWords.forEach((word, i) => word.style.setProperty('--lit', clamp((lit - i) / 6)));
+  if (moving) request();
+}
+function request() { if (!frame) frame = requestAnimationFrame(render); }
+addEventListener('scroll', request, { passive: true });
+addEventListener('resize', () => { placePill(); request(); });
+addEventListener('load', request);
+document.fonts?.ready.then(() => { placePill(); request(); });
+
+/* In the pinned deck, projects are reached by scroll position instead of by anchor. */
+function goToProject(index) {
+  if (motion && wide.matches) {
+    const share = (index / (cards.length - 1) + .03) / 1.06;
+    const top = work.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + clamp(share) * (work.offsetHeight - innerHeight), behavior: 'smooth' });
+  } else {
+    // A stuck card reports where it is stuck, so add up the cards before it.
+    const deck = $('.deck').getBoundingClientRect().top + scrollY;
+    const offset = cards.slice(0, index).reduce((sum, card) => sum + card.offsetHeight + 26, 0);
+    if (motion) scrollTo({ top: deck + offset - 74, behavior: 'smooth' });
+    else cards[index].scrollIntoView();
+  }
+}
+picks.forEach((pick, i) => $('button', pick).addEventListener('click', () => goToProject(i)));
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  const index = link ? cards.findIndex(card => `#${card.id}` === link.hash) : -1;
+  if (index < 0) return;
+  event.preventDefault();
+  goToProject(index);
+  history.pushState(null, '', link.hash);
+});
+// Keyboard focus inside a project brings that project to the front.
+cards.forEach((card, i) => card.addEventListener('focusin', event => {
+  if (motion && wide.matches && event.target.matches(':focus-visible') && counter.textContent !== String(i + 1).padStart(2, '0')) goToProject(i);
+}));
+addEventListener('load', () => {
+  const index = cards.findIndex(card => `#${card.id}` === location.hash);
+  if (index >= 0) goToProject(index);
+});
+
+/* ── Entrances and timed details ── */
+if (motion) {
+  const rising = [...$$('.contact-card > *'), ...$$('.foot-grid > *')];
+  rising.forEach(element => {
+    element.classList.add('rise');
+    element.style.setProperty('--d', [...element.parentElement.children].indexOf(element));
+  });
+  const word = $('.foot-word');
+  [...word.children].forEach((letter, i) => letter.style.setProperty('--n', i));
+  word.style.setProperty('--in', 0);
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      if (target === word) word.style.setProperty('--in', 1); else target.classList.add('in');
+      observer.unobserve(target);
+    }
+  }, { threshold: .15 });
+  [...rising, word].forEach(element => observer.observe(element));
+
+  // Small screens show the services and the tools one after another, only while visible.
+  let touched = false;
+  tabs.forEach(tab => tab.addEventListener('click', () => { touched = true; }));
+  const visible = new Set();
+  const watch = new IntersectionObserver(entries => entries.forEach(entry => visible[entry.isIntersecting ? 'add' : 'delete'](entry.target)), { threshold: .35 });
+  const diagram = $('.diagram'), orbit = $('.orbit');
+  watch.observe(diagram);
+  watch.observe(orbit);
+  setInterval(() => { if (!wide.matches && !touched && visible.has(diagram)) setService((service + 1) % panels.length); }, 5200);
+  setInterval(() => { if (!wide.matches && visible.has(orbit)) showTool((tool + 1) % tools.length); }, 2400);
+}
+
+const clock = $('.clock');
+const time = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Argentina/Buenos_Aires' });
+const tick = () => { clock.textContent = ` · ${time.format(new Date())} hora local`; };
+tick();
+setInterval(tick, 20000);
+
+/* ── Opening: "Dot" rises, the dot falls and opens the page ── */
 async function playOpening() {
-  const root = document.documentElement;
   if (!root.classList.contains('opening-pending')) return;
   root.classList.remove('opening-pending');
   if (scrollY > 0 || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
 
-  const heading = document.getElementById('nombre');
-  const bounds = heading.getBoundingClientRect();
   const overlay = document.createElement('div');
   overlay.className = 'opening';
   overlay.setAttribute('aria-hidden', 'true');
-  overlay.innerHTML = '<h1 class="opening-title"><span class="opening-word"><span>Dot</span></span><span class="opening-dot">.<span></span></span></h1>';
-
+  overlay.innerHTML = '<div class="opening-title"><span class="opening-word"><span>Dot</span></span><span class="opening-dot">.<span></span></span></div>';
   const title = overlay.firstElementChild;
-  const headingStyle = getComputedStyle(heading);
-  title.style.left = `${bounds.left}px`;
-  title.style.top = `${bounds.top}px`;
-  title.style.fontSize = headingStyle.fontSize;
   document.body.append(overlay);
+  root.classList.add('opening-hold');
 
   const controller = new AbortController();
+  const { signal } = controller;
+  const startWidth = innerWidth;
   function finish() {
     controller.abort();
     overlay.remove();
+    root.classList.remove('opening-hold');
   }
-
-  for (const event of ['scroll', 'resize', 'focusin', 'pointerdown', 'hashchange', 'pagehide']) {
-    window.addEventListener(event, finish, { signal: controller.signal });
-  }
-  motionPreference.addEventListener('change', finish, { signal: controller.signal });
+  for (const event of ['scroll', 'focusin', 'pointerdown', 'hashchange', 'pagehide']) addEventListener(event, finish, { signal });
+  // Phone toolbars change only the height, which must not cut the opening short.
+  addEventListener('resize', () => { if (innerWidth !== startWidth) finish(); }, { signal });
 
   try {
-    const dot = title.querySelector('.opening-dot');
-    const baseline = dot.firstElementChild.getBoundingClientRect().top;
+    const dot = $('.opening-dot', title);
+    const style = getComputedStyle(title);
     const context = document.createElement('canvas').getContext('2d');
-    context.font = `${headingStyle.fontWeight} ${headingStyle.fontSize} ${headingStyle.fontFamily}`;
+    context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
     const glyph = context.measureText('.');
-    const dotBounds = dot.getBoundingClientRect();
-    const x = dotBounds.left + (glyph.actualBoundingBoxRight - glyph.actualBoundingBoxLeft) / 2;
-    const y = baseline + (glyph.actualBoundingBoxDescent - glyph.actualBoundingBoxAscent) / 2;
-
-    // Move the glyph without moving its inline layout box.
     await dot.animate([
-      { transform: `translateY(-${dotBounds.bottom}px)`, visibility: 'visible' },
+      { transform: `translateY(-${dot.getBoundingClientRect().bottom}px)`, visibility: 'visible' },
       { transform: 'translateY(0)', visibility: 'visible' },
     ], { duration: 710, delay: 240, easing: 'cubic-bezier(.55, .05, .85, .45)', fill: 'forwards' }).finished;
-    if (controller.signal.aborted) return;
+    if (signal.aborted) return;
 
-    const width = overlay.clientWidth;
-    const height = overlay.clientHeight;
+    const bounds = dot.getBoundingClientRect();
+    const baseline = dot.firstElementChild.getBoundingClientRect().top;
+    const x = bounds.left + (glyph.actualBoundingBoxRight - glyph.actualBoundingBoxLeft) / 2;
+    const y = baseline + (glyph.actualBoundingBoxDescent - glyph.actualBoundingBoxAscent) / 2;
+    const width = overlay.clientWidth, height = overlay.clientHeight + 200;
     const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) + 2;
     // The first path draws the dark screen. The circular subpath cuts a hole.
     const mask = r => `path(evenodd, "M0 0H${width}V${height}H0Z M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z")`;
-    await overlay.animate([
-      { clipPath: mask(1) },
-      { clipPath: mask(radius) },
-    ], { duration: 720, easing: 'cubic-bezier(.34, .65, .42, 1)', fill: 'forwards' }).finished;
+    setTimeout(() => root.classList.remove('opening-hold'), 180);
+    await overlay.animate([{ clipPath: mask(1) }, { clipPath: mask(radius) }], { duration: 820, easing: 'cubic-bezier(.34, .65, .42, 1)', fill: 'forwards' }).finished;
   } finally {
     finish();
   }
 }
 
-playOpening().catch(() => {});
+render();
+playOpening().catch(() => {}).finally(startRolling);
