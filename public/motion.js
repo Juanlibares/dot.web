@@ -322,19 +322,29 @@ const tick = () => { clock.textContent = ` · ${time.format(new Date())} hora lo
 tick();
 setInterval(tick, 20000);
 
-/* ── Opening: "Dot" rises, the dot falls and opens the page ── */
+/* ── Opening: "DOT" rises, the dot falls into place and opens the page from there ── */
 async function playOpening() {
   if (!root.classList.contains('opening-pending')) return;
-  root.classList.remove('opening-pending');
-  if (scrollY > 0 || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+  // The title is measured, so wait for its font. The dark screen stays up meanwhile.
+  await Promise.race([document.fonts?.load('800 100px Inter', 'DOT.'), new Promise(done => setTimeout(done, 900))]).catch(() => {});
+  if (!root.classList.contains('opening-pending')) return;
+  if (scrollY > 0 || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+    root.classList.remove('opening-pending');
+    return;
+  }
 
+  // A light copy of the hero word sits exactly over the real one, so the circle uncovers the same word.
+  const roll = $('.roll');
+  const place = roll.getBoundingClientRect();
   const overlay = document.createElement('div');
   overlay.className = 'opening';
   overlay.setAttribute('aria-hidden', 'true');
-  overlay.innerHTML = '<div class="opening-title"><span class="opening-word"><span>Dot</span></span><span class="opening-dot">.<span></span></span></div>';
-  const title = overlay.firstElementChild;
+  const title = roll.cloneNode(false);
+  title.append($('.w0', roll).cloneNode(true));
+  Object.assign(title.style, { top: `${place.top}px`, left: `${place.left}px`, right: 'auto', bottom: 'auto', width: `${place.width}px` });
+  overlay.append(title);
   document.body.append(overlay);
-  root.classList.add('opening-hold');
+  root.classList.remove('opening-pending');
 
   const controller = new AbortController();
   const { signal } = controller;
@@ -342,38 +352,40 @@ async function playOpening() {
   function finish() {
     controller.abort();
     overlay.remove();
-    root.classList.remove('opening-hold');
   }
   for (const event of ['scroll', 'focusin', 'pointerdown', 'hashchange', 'pagehide']) addEventListener(event, finish, { signal });
   // Phone toolbars change only the height, which must not cut the opening short.
   addEventListener('resize', () => { if (innerWidth !== startWidth) finish(); }, { signal });
 
   try {
-    const dot = $('.opening-dot', title);
-    const style = getComputedStyle(title);
+    const dot = $('.pt > span', title);
+    const baseline = document.createElement('i');
+    dot.append(baseline);
+    const bounds = dot.getBoundingClientRect();
+    const style = getComputedStyle(dot);
     const context = document.createElement('canvas').getContext('2d');
     context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
     const glyph = context.measureText('.');
+    const x = bounds.left + (glyph.actualBoundingBoxRight - glyph.actualBoundingBoxLeft) / 2;
+    const y = baseline.getBoundingClientRect().bottom + (glyph.actualBoundingBoxDescent - glyph.actualBoundingBoxAscent) / 2;
+
     await dot.animate([
-      { transform: `translateY(-${dot.getBoundingClientRect().bottom}px)`, visibility: 'visible' },
+      { transform: `translateY(${-y - bounds.height}px)`, visibility: 'visible' },
       { transform: 'translateY(0)', visibility: 'visible' },
-    ], { duration: 710, delay: 240, easing: 'cubic-bezier(.55, .05, .85, .45)', fill: 'forwards' }).finished;
+    ], { duration: 720, delay: 420, easing: 'cubic-bezier(.55, .05, .85, .45)', fill: 'forwards' }).finished;
     if (signal.aborted) return;
 
-    const bounds = dot.getBoundingClientRect();
-    const baseline = dot.firstElementChild.getBoundingClientRect().top;
-    const x = bounds.left + (glyph.actualBoundingBoxRight - glyph.actualBoundingBoxLeft) / 2;
-    const y = baseline + (glyph.actualBoundingBoxDescent - glyph.actualBoundingBoxAscent) / 2;
     const width = overlay.clientWidth, height = overlay.clientHeight + 200;
+    const start = (glyph.actualBoundingBoxAscent + glyph.actualBoundingBoxDescent) / 2;
     const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) + 2;
     // The first path draws the dark screen. The circular subpath cuts a hole.
     const mask = r => `path(evenodd, "M0 0H${width}V${height}H0Z M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z")`;
-    setTimeout(() => root.classList.remove('opening-hold'), 180);
-    await overlay.animate([{ clipPath: mask(1) }, { clipPath: mask(radius) }], { duration: 820, easing: 'cubic-bezier(.34, .65, .42, 1)', fill: 'forwards' }).finished;
+    // The hole starts at the size of the dot: the real blue dot is right behind it.
+    await overlay.animate([{ clipPath: mask(start) }, { clipPath: mask(radius) }], { duration: 1150, easing: 'cubic-bezier(.5, 0, .35, 1)', fill: 'forwards' }).finished;
   } finally {
     finish();
   }
 }
 
 render();
-playOpening().catch(() => {}).finally(startRolling);
+playOpening().catch(() => root.classList.remove('opening-pending')).finally(startRolling);
