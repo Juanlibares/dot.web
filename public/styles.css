@@ -148,6 +148,18 @@ h2 > span:not(.pt) { color: var(--ghost); }
 .work-copy > p { color: #b9bac4; font-size: .86rem; line-height: 1.45; letter-spacing: -.008em; }
 .work-copy .btn { font-size: .84rem; padding: 11px 17px; }
 .picker, .count { display: none; }
+/* Last card: a hand of cards that opens up. --fan goes from a closed pile (0) to fully open (1). */
+.more { grid-column: 1 / -1; }
+.more .work-body { border-radius: 26px; align-items: center; justify-content: center; gap: clamp(20px, 4vh, 40px); padding: 46px 20px 40px; overflow: hidden; }
+.fan { position: relative; width: 100%; max-width: 520px; aspect-ratio: 16 / 9.6; }
+.fan i { --s: calc(var(--k) * var(--fan, 1)); position: absolute; left: 50%; top: 14%; width: 27%; aspect-ratio: 5 / 7; display: grid; place-items: center; border-radius: 14px; background: var(--c); color: var(--ink); box-shadow: 0 0 0 1px #0e0e1226, 0 14px 30px #0000004d; transform: translateX(-50%) rotate(calc(var(--s) * 11deg)); transform-origin: 50% 165%; }
+.fan i:nth-child(4) { color: white; }
+.fan i:not(:last-child) { place-items: start; padding: clamp(6px, .8vw, 11px); }
+.fan i:not(:last-child) svg { width: 25%; stroke-width: 5; }
+.fan svg { width: 52%; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.fan .f { fill: currentColor; stroke: none; }
+.more h3 { font-size: clamp(2rem, 3.4vw, 3.1rem); font-weight: 600; line-height: 1; letter-spacing: -.055em; text-align: center; }
+.more .pt { color: #6f8cff; }
 
 /* Services */
 .services .stage, .tools .stage, .studio .stage { text-align: center; }
