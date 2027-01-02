@@ -124,7 +124,9 @@ const years = $('.years');
 const work = $('.work');
 const cards = $$('.work-card');
 const picks = $$('.picker li');
-const counter = $('.count span');
+const [counter, total] = $$('.count span');
+const totalText = total.textContent;
+const fan = $('.fan');
 const studio = $('.studio');
 const world = $('.world');
 const here = $('.here');
@@ -165,6 +167,7 @@ const draw = {
   work(p) {
     if (!wide.matches) {
       for (const card of cards) { card.style.transform = card.style.opacity = card.style.zIndex = card.style.visibility = ''; }
+      fan.style.setProperty('--fan', ease(clamp((innerHeight - fan.getBoundingClientRect().top) / (innerHeight * .55))));
       return;
     }
     const last = cards.length - 1;
@@ -189,7 +192,10 @@ const draw = {
       pick.classList.toggle('on', i === active);
       pick.classList.toggle('done', i < active);
     });
-    counter.textContent = String(active + 1).padStart(2, '0');
+    // The last card is not a project, so the count stays at the real total.
+    counter.textContent = String(Math.min(active + 1, last)).padStart(2, '0');
+    total.textContent = active === last ? '+' : totalText;
+    fan.style.setProperty('--fan', ease(clamp((at - last + .6) / .6)));
   },
   services(p) {
     if (!wide.matches) return;
