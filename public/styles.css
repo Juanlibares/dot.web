@@ -93,6 +93,23 @@ h2 > span:not(.pt) { color: var(--ghost); }
 .stats dd { font-size: clamp(1.7rem, 2.6vw, 2.5rem); font-weight: 600; line-height: 1; letter-spacing: -.05em; }
 .stats dt { margin-top: 5px; font: .68rem var(--mono); color: var(--soft); text-transform: uppercase; letter-spacing: .04em; }
 .stats > div { display: flex; flex-direction: column; }
+.stats .key dd { font-size: clamp(2.8rem, 4.6vw, 4.4rem); font-weight: 750; color: var(--accent); }
+
+/* Years of work: one big number on a blue panel, counted up by the scroll */
+.years { position: relative; }
+.years-stage { padding: 20px; }
+.years-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(18px, 4vh, 44px); padding: 80px 20px; border-radius: 28px; background: var(--accent); color: white; text-align: center; }
+.years-num { translate: -.05em 0; height: .8em; overflow: clip; font-size: min(62vw, 58vh); font-weight: 800; letter-spacing: -.06em; line-height: .8; font-variant-numeric: tabular-nums; }
+.reel b { display: none; height: 1em; line-height: .8em; font-weight: inherit; padding-inline: .06em; }
+.reel b:last-child { display: block; }
+.years-text { font-size: clamp(1.7rem, 4.4vw, 4rem); font-weight: 650; line-height: 1.05; letter-spacing: -.055em; }
+.years-text span { display: inline-block; }
+.motion .years { height: 240vh; }
+.motion .years-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; overflow: clip; }
+.motion .years-panel { height: 100%; padding: 0 20px; border-radius: 0; clip-path: inset(calc((1 - var(--open, 1)) * 12%) calc((1 - var(--open, 1)) * 16%) round calc((1 - var(--open, 1)) * 60px)); }
+.motion .reel { transform: translateY(calc(var(--at, 9) * -1em)); will-change: transform; }
+.motion .reel b { display: block; }
+.motion .years-text { opacity: var(--say, 1); transform: translateY(calc((1 - var(--say, 1)) * 30px)); }
 
 /* Projects: a plain grid first, a pinned deck or a stack with motion */
 .stage { width: min(1240px, 100% - 40px); margin-inline: auto; padding-block: clamp(80px, 12vh, 130px); }

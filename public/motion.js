@@ -120,6 +120,7 @@ if (motion) {
 const bioWords = $$('[aria-hidden] > span', bio);
 
 /* ── Scroll-driven scenes ── */
+const years = $('.years');
 const work = $('.work');
 const cards = $$('.work-card');
 const picks = $$('.picker li');
@@ -141,6 +142,11 @@ const scenes = {
   hero() {
     return clamp(scrollY / (hero.offsetHeight * .7));
   },
+  // Starts counting when the panel enters the screen, before it is pinned.
+  years() {
+    const bounds = years.getBoundingClientRect();
+    return clamp((innerHeight - bounds.top) / bounds.height);
+  },
   work: () => travel(work),
   services: () => travel($('.services')),
   tools: () => travel($('.tools')),
@@ -148,6 +154,14 @@ const scenes = {
 };
 const draw = {
   hero(p) { hero.style.setProperty('--out', p); },
+  years(p) {
+    const pinned = innerHeight / years.offsetHeight;
+    years.style.setProperty('--open', ease(clamp(p / pinned)));
+    // The count slows down as it gets to ten, and ten stays to be read.
+    const count = clamp((p - pinned * .55) / (.8 - pinned * .55));
+    years.style.setProperty('--at', 9 * (1 - (1 - count) ** 2));
+    years.style.setProperty('--say', ease(clamp((count - .55) / .35)));
+  },
   work(p) {
     if (!wide.matches) {
       for (const card of cards) { card.style.transform = card.style.opacity = card.style.zIndex = card.style.visibility = ''; }
